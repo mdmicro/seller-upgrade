@@ -1,0 +1,29 @@
+name: Предложить идею
+description: Чего не хватает в программе
+title: "[Идея] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите задачу, которую хотите решить. Так проще понять пользу идеи, чем из описания готового решения.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу хотите решить?
+      description: Например, «каждый день вручную сверяю выплаты с продажами».
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как это могло бы выглядеть в программе?
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы
+      placeholder: "1.46.0"
+    validations:
+      required: false

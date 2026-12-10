@@ -1,0 +1,61 @@
+name: Сообщить об ошибке
+description: Что-то работает не так — опишите шаги и версию программы
+title: "[Ошибка] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете сделать программу лучше. **Не прикладывайте ключи Ozon, номера реальных заказов и персональные данные покупателей.**
+  - type: input
+    id: version
+    attributes:
+      label: Версия программы
+      description: Указана в заголовке окна или в разделе «Про приложение».
+      placeholder: "1.46.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Опишите ошибку и текст сообщения, если он есть.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыл раздел «Заказы»
+        2. Нажал «Печать этикеток»
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидалось
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты или логи
+      description: Перед публикацией замажьте ключи, номера заказов и персональные данные.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Я не прикладываю ключи Ozon, номера реальных заказов и персональные данные
+          required: true
