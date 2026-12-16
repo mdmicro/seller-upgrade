@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Купить PRO — Seller upgrade</title>
+  <meta name="description" content="Покупка лицензии PRO для Seller upgrade: 2 500 ₽ разово, без подписки. Офлайн-ключ, привязка к компьютеру, обновления.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mdmicro.github.io/seller-upgrade/buy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Seller upgrade">
+  <meta property="og:title" content="Купить PRO — Seller upgrade">
+  <meta property="og:description" content="Лицензия PRO: 2 500 ₽ разово. Автосборка, уведомления, отчёты, планировщик и отдельные принтеры.">
+  <meta property="og:url" content="https://mdmicro.github.io/seller-upgrade/buy.html">
+  <meta property="og:image" content="https://mdmicro.github.io/seller-upgrade/assets/og.png">
+  <style>
+    :root {
+      --bg: #080e19; --bg-soft: #0d1626; --panel: #111d31; --panel-2: #16243d;
+      --text: #eef5ff; --muted: #9baccc; --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.18); --accent: #5b9dff; --accent-2: #3ddc97;
+      --warn: #ffc45c; --radius: 20px; --shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(64,122,255,.20), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(61,220,151,.10), transparent 55%), var(--bg);
+      font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(980px, calc(100% - 48px)); margin:0 auto; }
+    header { position:sticky; top:0; z-index:50; background:rgba(8,14,25,.78); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; gap:26px; height:72px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:700; }
+    .brand-mark { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(145deg,#2d6cff,#21c58d); box-shadow:0 6px 20px rgba(45,108,255,.35); font-weight:800; color:#fff; font-size:15px; }
+    .brand span small { display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.04em; }
+    .nav-links { display:flex; gap:22px; margin-left:auto; font-size:14px; color:var(--muted); }
+    .nav-links a:hover { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:0 22px; border-radius:12px; font-weight:650; font-size:15px; border:1px solid transparent; transition:transform .15s ease, background .15s ease; white-space:nowrap; cursor:pointer; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:linear-gradient(135deg,#3d7fff,#2f6bea); color:#fff; box-shadow:0 10px 30px rgba(61,127,255,.35); }
+    .btn-ghost { background:rgba(255,255,255,.04); border-color:var(--line-strong); color:var(--text); }
+    .hero { padding:64px 0 24px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; border:1px solid rgba(91,157,255,.32); background:rgba(91,157,255,.10); color:#bcd6ff; font-size:13px; font-weight:600; margin-bottom:18px; }
+    h1 { margin:0 0 14px; font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-.035em; font-weight:800; }
+    .lead { max-width:760px; margin:0; color:#b8c7e2; font-size:18px; }
+    section { padding:26px 0; }
+    .card { background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    h2 { margin:0 0 12px; font-size:28px; letter-spacing:-.02em; }
+    h3 { margin:0 0 8px; font-size:18px; }
+    p { margin:0 0 12px; color:var(--muted); }
+    p:last-child { margin-bottom:0; }
+    .price { font-size:42px; font-weight:800; letter-spacing:-.03em; margin:6px 0 2px; color:var(--text); }
+    .price-note { color:var(--muted); font-size:14px; margin-bottom:18px; }
+    .steps { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+    .steps li { display:flex; gap:14px; align-items:flex-start; color:#c8d5ea; }
+    .num { width:30px; height:30px; border-radius:10px; flex:none; display:grid; place-items:center; background:rgba(91,157,255,.14); border:1px solid rgba(91,157,255,.28); color:#9cc2ff; font-weight:700; font-size:14px; }
+    .feature-list { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px; }
+    .feature-list li { display:flex; gap:9px; color:#c8d5ea; font-size:14.5px; }
+    .feature-list li::before { content:"✓"; color:var(--accent-2); font-weight:800; flex:none; }
+    .notice { border:1px solid rgba(255,196,92,.28); background:rgba(255,196,92,.08); border-radius:14px; padding:16px 18px; color:#f3ddb0; }
+    .notice strong { color:#ffe3a1; }
+    .contacts { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .muted { color:var(--muted); }
+    .kicker { color:#8db9ff; font-size:13px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin-bottom:10px; }
+    code { background:rgba(0,0,0,.28); border:1px solid var(--line); padding:2px 7px; border-radius:7px; font-family:"Cascadia Mono",Consolas,monospace; font-size:.95em; color:#cfe0ff; }
+    footer { border-top:1px solid var(--line); padding:34px 0 46px; color:var(--muted); font-size:13px; margin-top:30px; }
+    .footer-row { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-start; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a:hover { color:var(--text); }
+    .disclaimer { max-width:760px; margin-top:18px; color:#6f80a0; font-size:12px; line-height:1.7; }
+    @media (max-width: 860px) { .grid-2,.grid-3 { grid-template-columns:1fr; } .nav-links { display:none; } }
+    @media (max-width: 560px) { .wrap { width:calc(100% - 32px); } .contacts .btn { width:100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Seller upgrade — на главную">
+        <span class="brand-mark">S</span>
+        <span>Seller upgrade<small>помощник продавца Ozon</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="./#features">Возможности</a>
+        <a href="./#pricing">FREE и PRO</a>
+        <a href="./#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary" href="https://github.com/mdmicro/seller-upgrade/releases/latest">Скачать бесплатно</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Лицензия PRO</div>
+      <h1>Купить PRO</h1>
+      <p class="lead">Один ключ открывает автоматизацию в Seller upgrade: автосборка, автопечать, уведомления, планировщик, отчёты и отдельные принтеры. Без подписки — платите один раз.</p>
+    </section>
+
+    <section>
+      <div class="grid-2">
+        <div class="card">
+          <div class="kicker">Цена</div>
+          <div class="price">2 500 ₽</div>
+          <div class="price-note">разово, без ежемесячной подписки</div>
+          <ul class="feature-list">
+            <li>Всё из бесплатной версии</li>
+            <li>Сумма заказов и доход за текущую неделю</li>
+            <li>Автосборка FBS и автопечать этикеток после сборки</li>
+            <li>Планировщик, автообработка и уведомления</li>
+            <li>Дубль уведомлений письмом на e-mail</li>
+            <li>Отчёты с выгрузкой, журнал событий, пакетные операции</li>
+            <li>Отдельные принтеры для заказов и товаров</li>
+          </ul>
+          <div style="margin-top:22px">
+            <a class="btn btn-primary" id="pay-btn" href="#payment">Перейти к оплате</a>
+          </div>
+          <p class="muted" style="margin-top:10px; font-size:13px;">Оплата откроется в браузере. Ключ привязывается к одному компьютеру.</p>
+        </div>
+
+        <div class="card" id="payment">
+          <div class="kicker">Оплата</div>
+          <h2 style="font-size:24px;">Платёжная ссылка подключается</h2>
+          <div class="notice" style="margin:14px 0 16px;">
+            <strong>Сейчас идёт настройка онлайн-оплаты.</strong> Чтобы купить PRO уже сейчас, напишите нам — пришлём способ оплаты и выдадим ключ после оплаты.
+          </div>
+          <p>В сообщении укажите, что хотите купить PRO для Seller upgrade, и приложите <strong>отпечаток компьютера</strong> из программы (Настройки → Лицензия → «Скопировать»). Также укажите email для чека и получения ключа.</p>
+          <div class="contacts">
+            <a class="btn btn-primary" href="mailto:mdmdev@yandex.ru?subject=Покупка%20PRO%20Seller%20upgrade&body=Здравствуйте!%0A%0AХочу%20купить%20PRO%20для%20Seller%20upgrade.%0A%0AEmail%20для%20чека%20и%20ключа:%20%0AОтпечаток%20компьютера:%20%0A">Написать на email</a>
+            <a class="btn btn-ghost" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">Канал MAX</a>
+            <a class="btn btn-ghost" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a>
+          </div>
+          <p class="muted" style="margin-top:14px; font-size:13px;">Email для чеков и ключа: <a href="mailto:mdmdev@yandex.ru" style="color:#8db9ff">mdmdev@yandex.ru</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="kicker">Как это работает</div>
+        <h2>Активация за 3 шага</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><div><strong>Скопируйте отпечаток компьютера.</strong><br><span class="muted">Откройте программу → <b>Настройки → Лицензия</b> → нажмите «Скопировать» рядом с отпечатком. Отпечаток нужен, чтобы ключ работал только на вашем ПК.</span></div></li>
+          <li><span class="num">2</span><div><strong>Оплатите PRO.</strong><br><span class="muted">Оплатите по ссылке на этой странице. После оплаты отправьте отпечаток и email для чека на <a href="mailto:mdmdev@yandex.ru" style="color:#8db9ff">mdmdev@yandex.ru</a> или в <a href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer" style="color:#8db9ff">MAX</a> / <a href="https://t.me/mdmdev" target="_blank" rel="noreferrer" style="color:#8db9ff">Telegram</a>.</span></div></li>
+          <li><span class="num">3</span><div><strong>Вставьте ключ в программу.</strong><br><span class="muted">Ключ придёт по email или в мессенджере. Вставьте его в поле «Вставьте ключ PRO» и нажмите «Активировать». Интернет для проверки не нужен.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Привязка к компьютеру</h3>
+          <p>Ключ выпускается под отпечаток вашего компьютера. Его нельзя передать на другой ПК. При смене компьютера понадобится новый ключ — напишите в поддержку.</p>
+        </div>
+        <div class="card">
+          <h3>Обновления</h3>
+          <p>Купленная версия работает бессрочно. Первое обновление в течение 30 дней после покупки — бесплатно. Дальше обновления на новые версии — 500 ₽ за 12 месяцев.</p>
+        </div>
+        <div class="card">
+          <h3>Безопасно</h3>
+          <p>Ключи Ozon и лицензионный ключ хранятся локально на вашем компьютере. Проверка лицензии работает офлайн, без обращения к серверу активации.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="kicker">Вопросы</div>
+        <h2>Перед покупкой</h2>
+        <p><strong style="color:var(--text)">Нужна ли подписка?</strong><br>Нет. PRO оплачивается один раз — 2 500 ₽.</p>
+        <p><strong style="color:var(--text)">Что будет после оплаты?</strong><br>После оплаты вы отправляете отпечаток компьютера и email. Мы выдаём ключ активации по email или в мессенджере. Ключ вставляется в программе в разделе «Настройки → Лицензия».</p>
+        <p><strong style="color:var(--text)">Можно ли перенести лицензию на другой компьютер?</strong><br>Ключ привязан к отпечатку компьютера. Для другого ПК нужен отдельный ключ. Если компьютер заменили — напишите в поддержку.</p>
+        <p><strong style="color:var(--text)">Программа перестанет работать без обновления?</strong><br>Нет. Уже активированная версия продолжает работать. Платные обновления нужны только если вы хотите установить более новую версию после окончания периода обновлений.</p>
+        <p><strong style="color:var(--text)">Есть вопросы до покупки?</strong><br>Напишите в <a href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer" style="color:#8db9ff">канал MAX</a>, в <a href="https://t.me/mdmdev" target="_blank" rel="noreferrer" style="color:#8db9ff">Telegram</a> или на <a href="mailto:mdmdev@yandex.ru" style="color:#8db9ff">mdmdev@yandex.ru</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <a class="brand" href="./">
+            <span class="brand-mark">S</span>
+            <span>Seller upgrade<small>помощник продавца Ozon</small></span>
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/mdmicro/seller-upgrade/releases/latest">Скачать</a>
+          <a href="https://github.com/mdmicro/seller-upgrade/blob/master/docs/user_guide.md">Руководство</a>
+          <a href="./">На главную</a>
+          <a href="https://github.com/mdmicro/seller-upgrade/blob/master/LICENSE.md">Лицензия</a>
+        </div>
+      </div>
+      <p class="disclaimer">Seller upgrade — независимый проект. Не является официальным продуктом Ozon. Ozon — товарный знак Ozon Group. Программа использует официальный Ozon Seller API и ваши собственные ключи доступа.</p>
+    </div>
+  </footer>
+</body>
+</html>
