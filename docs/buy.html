@@ -71,6 +71,15 @@
     .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
     .footer-links a:hover { color:var(--text); }
     .disclaimer { max-width:760px; margin-top:18px; color:#6f80a0; font-size:12px; line-height:1.7; }
+    .consent { display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:14px 16px; border:1px solid var(--line-strong); border-radius:12px; background:rgba(255,255,255,.03); cursor:pointer; color:#c8d5ea; font-size:14.5px; }
+    .consent input { margin-top:3px; width:18px; height:18px; accent-color:#3d7fff; flex:none; }
+    .consent a { color:#8db9ff; text-decoration:underline; text-underline-offset:2px; }
+    .consent-hint { margin:8px 0 0; font-size:13px; color:var(--warn); }
+    .consent-hint.ok { color:var(--accent-2); }
+    .is-disabled { opacity:.45; cursor:not-allowed; }
+    .is-disabled:hover { transform:none; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .shake { animation:shake .45s ease; }
     @media (max-width: 860px) { .grid-2,.grid-3 { grid-template-columns:1fr; } .nav-links { display:none; } }
     @media (max-width: 560px) { .wrap { width:calc(100% - 32px); } .contacts .btn { width:100%; } }
   </style>
@@ -126,10 +135,17 @@
             <strong>Сейчас идёт настройка онлайн-оплаты.</strong> Чтобы купить PRO уже сейчас, напишите нам — пришлём способ оплаты и выдадим ключ после оплаты.
           </div>
           <p>В сообщении укажите, что хотите купить PRO для Seller upgrade, и приложите <strong>отпечаток компьютера</strong> из программы (Настройки → Лицензия → «Скопировать»). Также укажите email для чека и получения ключа.</p>
+
+          <label class="consent" id="consent-box" for="oferta-consent">
+            <input type="checkbox" id="oferta-consent">
+            <span>Я ознакомился(ась) с <a href="oferta.html" target="_blank" rel="noreferrer">публичной офертой</a> и принимаю её условия.</span>
+          </label>
+          <p class="consent-hint" id="consent-hint" role="status" aria-live="polite">Отметьте галочку, чтобы перейти к оплате.</p>
+
           <div class="contacts">
-            <a class="btn btn-primary" href="mailto:mdmdev@yandex.ru?subject=Покупка%20PRO%20Seller%20upgrade&body=Здравствуйте!%0A%0AХочу%20купить%20PRO%20для%20Seller%20upgrade.%0A%0AEmail%20для%20чека%20и%20ключа:%20%0AОтпечаток%20компьютера:%20%0A">Написать на email</a>
-            <a class="btn btn-ghost" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">Канал MAX</a>
-            <a class="btn btn-ghost" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a>
+            <a class="btn btn-primary" data-requires-consent aria-disabled="true" href="mailto:mdmdev@yandex.ru?subject=Покупка%20PRO%20Seller%20upgrade&body=Здравствуйте!%0A%0AХочу%20купить%20PRO%20для%20Seller%20upgrade.%0A%0AEmail%20для%20чека%20и%20ключа:%20%0AОтпечаток%20компьютера:%20%0A">Написать на email</a>
+            <a class="btn btn-ghost" data-requires-consent aria-disabled="true" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">Канал MAX</a>
+            <a class="btn btn-ghost" data-requires-consent aria-disabled="true" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a>
           </div>
           <p class="muted" style="margin-top:14px; font-size:13px;">Email для чеков и ключа: <a href="mailto:mdmdev@yandex.ru" style="color:#8db9ff">mdmdev@yandex.ru</a></p>
         </div>
@@ -178,14 +194,6 @@
     </section>
   </main>
 
-  
-    <section>
-      <div class="wrap">
-        <div class="note">
-          <b>Оферта:</b> перед оплатой ознакомьтесь с <a href="oferta.docx" style="color:var(--accent2); text-decoration:underline; text-underline-offset:3px;">публичной офертой</a> (условия покупки, возврата, реквизиты продавца).
-        </div>
-      </div>
-    </section>
 <footer>
     <div class="wrap">
       <div class="footer-row">
@@ -200,11 +208,65 @@
           <a href="https://github.com/mdmicro/seller-upgrade/blob/master/docs/user_guide.md">Руководство</a>
           <a href="./">На главную</a>
           <a href="https://github.com/mdmicro/seller-upgrade/blob/master/LICENSE.md">Лицензия</a>
-                  <a href="oferta.docx">Оферта</a>
+          <a href="oferta.html">Оферта</a>
         </div>
       </div>
       <p class="disclaimer">Seller upgrade — независимый проект. Не является официальным продуктом Ozon. Ozon — товарный знак Ozon Group. Программа использует официальный Ozon Seller API и ваши собственные ключи доступа.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var consent = document.getElementById('oferta-consent');
+      var hint = document.getElementById('consent-hint');
+      var box = document.getElementById('consent-box');
+      var actions = document.querySelectorAll('[data-requires-consent]');
+      var payBtn = document.getElementById('pay-btn');
+
+      function sync() {
+        var ok = consent.checked;
+        actions.forEach(function (a) {
+          a.classList.toggle('is-disabled', !ok);
+          a.setAttribute('aria-disabled', String(!ok));
+          a.tabIndex = ok ? 0 : -1;
+        });
+        hint.textContent = ok
+          ? 'Спасибо! Можно переходить к оплате.'
+          : 'Отметьте галочку, чтобы перейти к оплате.';
+        hint.classList.toggle('ok', ok);
+      }
+
+      function requireConsent(e) {
+        if (consent.checked) return;
+        e.preventDefault();
+        consent.focus();
+        box.classList.remove('shake');
+        void box.offsetWidth;
+        box.classList.add('shake');
+        hint.textContent = 'Сначала подтвердите, что ознакомились с офертой.';
+        hint.classList.remove('ok');
+      }
+
+      consent.addEventListener('change', sync);
+      actions.forEach(function (a) { a.addEventListener('click', requireConsent); });
+
+      if (payBtn) {
+        payBtn.addEventListener('click', function () {
+          if (!consent.checked) {
+            setTimeout(function () {
+              box.classList.remove('shake');
+              void box.offsetWidth;
+              box.classList.add('shake');
+              hint.textContent = 'Сначала подтвердите, что ознакомились с офертой.';
+              hint.classList.remove('ok');
+              consent.focus({ preventScroll: true });
+            }, 350);
+          }
+        });
+      }
+
+      sync();
+    })();
+  </script>
 </body>
 </html>
