@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оплата, получение и возврат — Seller upgrade</title>
+  <meta name="description" content="Как оплатить PRO, получить ключ активации и оформить возврат или отказ от покупки в Seller upgrade.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mdmicro.github.io/seller-upgrade/delivery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Seller upgrade">
+  <meta property="og:title" content="Оплата, получение и возврат — Seller upgrade">
+  <meta property="og:description" content="Способы оплаты, сроки получения ключа PRO и порядок возврата.">
+  <meta property="og:url" content="https://mdmicro.github.io/seller-upgrade/delivery.html">
+  <style>
+    :root {
+      --bg: #080e19; --bg-soft: #0d1626; --panel: #111d31; --panel-2: #16243d;
+      --text: #eef5ff; --muted: #9baccc; --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.18); --accent: #5b9dff; --accent-2: #3ddc97;
+      --warn: #ffc45c; --radius: 20px; --shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(64,122,255,.20), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(61,220,151,.10), transparent 55%), var(--bg);
+      font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(860px, calc(100% - 48px)); margin:0 auto; }
+    header { position:sticky; top:0; z-index:50; background:rgba(8,14,25,.78); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; gap:26px; height:72px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:700; }
+    .brand-mark { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(145deg,#2d6cff,#21c58d); box-shadow:0 6px 20px rgba(45,108,255,.35); font-weight:800; color:#fff; font-size:15px; }
+    .brand span small { display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.04em; }
+    .nav-links { display:flex; gap:22px; margin-left:auto; font-size:14px; color:var(--muted); }
+    .nav-links a:hover { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:0 20px; border-radius:12px; font-weight:650; font-size:15px; border:1px solid transparent; transition:transform .15s ease, background .15s ease; white-space:nowrap; cursor:pointer; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:linear-gradient(135deg,#3d7fff,#2f6bea); color:#fff; box-shadow:0 10px 30px rgba(61,127,255,.35); }
+    main { padding:48px 0 30px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; border:1px solid rgba(91,157,255,.32); background:rgba(91,157,255,.10); color:#bcd6ff; font-size:13px; font-weight:600; margin-bottom:16px; }
+    h1 { margin:0 0 8px; font-size:clamp(28px,4.4vw,42px); line-height:1.1; letter-spacing:-.03em; font-weight:800; }
+    .subtitle { color:var(--muted); margin:0 0 26px; }
+    .card { background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); border:1px solid var(--line); border-radius:var(--radius); padding:30px; }
+    h2 { margin:28px 0 10px; font-size:21px; letter-spacing:-.01em; }
+    h2:first-of-type { margin-top:0; }
+    p { margin:0 0 12px; color:#c3d1e7; }
+    ul, ol { margin:0 0 14px; padding-left:20px; color:#c3d1e7; }
+    li { margin-bottom:6px; }
+    .note { border:1px solid rgba(255,196,92,.28); background:rgba(255,196,92,.08); border-radius:14px; padding:14px 16px; color:#f3ddb0; margin:14px 0; }
+    a.inline { color:#8db9ff; text-decoration:underline; text-underline-offset:2px; }
+    footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:13px; margin-top:34px; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a:hover { color:var(--text); }
+    .disclaimer { max-width:760px; margin-top:16px; color:#6f80a0; font-size:12px; line-height:1.7; }
+    .legal { margin-top:16px; padding-top:16px; border-top:1px solid var(--line); color:#8fa2c4; font-size:12.5px; line-height:1.8; }
+    .legal p { margin:0 0 4px; color:inherit; }
+    @media (max-width: 640px) { .nav-links { display:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Seller upgrade — на главную">
+        <span class="brand-mark">S</span>
+        <span>Seller upgrade<small>помощник продавца Ozon</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">Главная</a>
+        <a href="buy.html">Купить PRO</a>
+        <a href="oferta.html">Оферта</a>
+      </nav>
+      <a class="btn btn-primary" href="buy.html">Купить PRO</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Документ</div>
+    <h1>Оплата, получение и возврат</h1>
+    <p class="subtitle">Условия приобретения лицензии PRO для программы Seller upgrade</p>
+
+    <div class="card">
+      <h2>Товар и стоимость</h2>
+      <p>Продаётся цифровой товар — лицензия (ключ активации) на программу Seller upgrade в редакции PRO. Один ключ активирует PRO на одном компьютере.</p>
+      <ul>
+        <li><b>Лицензия PRO</b> — 2 500 ₽ разово, без подписки.</li>
+        <li>Первое обновление в течение 30 дней после покупки — бесплатно; далее обновления на новые версии — 500 ₽ за 12 месяцев (по желанию).</li>
+        <li>Бесплатная версия FREE — 0 ₽.</li>
+      </ul>
+      <p>Полное описание возможностей — на странице <a class="inline" href="buy.html">покупки PRO</a> и в <a class="inline" href="https://github.com/mdmicro/seller-upgrade/blob/master/docs/user_guide.md">руководстве пользователя</a>.</p>
+
+      <h2>Оплата</h2>
+      <p>Оплата производится онлайн через платёжный сервис Robokassa (банковской картой, через СБП и другими доступными способами). Данные банковской карты вводятся на стороне Robokassa и программе/продавцу не передаются.</p>
+      <p>После успешной оплаты покупателю направляется чек в соответствии с законодательством РФ (для самозанятого — чек, сформированный в приложении «Мой Налог» / через сервис Robokassa).</p>
+
+      <h2>Получение (доставка)</h2>
+      <p>Товар передаётся в электронном виде — физическая доставка не осуществляется, стоимость доставки 0 ₽.</p>
+      <ol>
+        <li>После оплаты отправьте отпечаток компьютера и email для чека/ключа на <a class="inline" href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a> или в <a class="inline" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">MAX</a> / <a class="inline" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a>.</li>
+        <li>Ключ активации направляется на указанный email (или в мессенджере) в течение <b>1 рабочего дня</b> с момента подтверждения оплаты. Обычно — в течение нескольких часов.</li>
+        <li>Ключ вставляется в программе в разделе <b>Настройки → Лицензия</b> и активируется нажатием «Активировать».</li>
+      </ol>
+      <div class="note">Если ключ не пришёл в течение 1 рабочего дня, напишите на <a class="inline" href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a> или в <a class="inline" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">MAX</a> — проверим оплату и отправим повторно.</div>
+
+      <h2>Возврат и отказ от покупки</h2>
+      <p><b>До получения ключа.</b> Покупатель вправе отказаться от покупки в любой момент до отправки ключа — в этом случае возвращается 100% оплаченной суммы.</p>
+      <p><b>После получения ключа.</b> Если ключ активирован и работает, лицензия надлежащего качества возврату не подлежит как цифровой товар, переданный покупателю и использованный. Если ключ не работает или не соответствует описанию — продавец бесплатно заменит ключ либо вернёт деньги по заявлению покупателя.</p>
+      <p><b>Как оформить возврат или отказ:</b></p>
+      <ol>
+        <li>Напишите заявление на <a class="inline" href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a> с темой «Возврат» (или сообщите в <a class="inline" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">MAX</a> / <a class="inline" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a>).</li>
+        <li>Укажите: email покупателя, дату и сумму платежа, причину возврата, номер ключа или отпечаток компьютера (если есть).</li>
+        <li>Заявление рассматривается в течение <b>10 рабочих дней</b>. При положительном решении возврат производится тем же способом, которым была произведена оплата, в течение <b>10 рабочих дней</b> (сроки зачисления зависят от банка).</li>
+      </ol>
+      <p>Для возврата может потребоваться удалить ключ из программы (раздел «Настройки → Лицензия» → «Удалить»).</p>
+      <p>Порядок возврата также регулируется разделом «Обмен и возврат Товара» <a class="inline" href="oferta.html">публичной оферты</a>.</p>
+
+      <h2>Контакты продавца</h2>
+      <p>Email: <a class="inline" href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a><br>
+      Телефон: <a class="inline" href="tel:+79000939290">+7 900 093-92-90</a><br>
+      Канал техподдержки в MAX: <a class="inline" href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">max.ru/channel_seller_upgrade</a><br>
+      Telegram: <a class="inline" href="https://t.me/mdmdev" target="_blank" rel="noreferrer">t.me/mdmdev</a></p>
+      <p>Реквизиты продавца: Самозанятый, ИНН 744909625354.</p>
+      <p>Порядок обработки персональных данных — в <a class="inline" href="privacy.html">политике конфиденциальности</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="./">
+          <span class="brand-mark">S</span>
+          <span>Seller upgrade<small>помощник продавца Ozon</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="./">Главная</a>
+          <a href="buy.html">Купить PRO</a>
+          <a href="oferta.html">Оферта</a>
+          <a href="privacy.html">Конфиденциальность</a>
+          <a href="https://github.com/mdmicro/seller-upgrade">GitHub</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p><b>Реквизиты продавца:</b> Самозанятый, ИНН 744909625354.</p>
+        <p><b>Контакты:</b> <a href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a> · <a href="tel:+79000939290">+7 900 093-92-90</a> · <a href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">MAX</a> · <a href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a></p>
+      </div>
+      <p class="disclaimer">Seller upgrade — независимый проект. Не является официальным продуктом Ozon. Ozon — товарный знак Ozon Group. Программа использует официальный Ozon Seller API и ваши собственные ключи доступа.</p>
+    </div>
+  </footer>
+</body>
+</html>

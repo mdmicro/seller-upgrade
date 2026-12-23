@@ -71,6 +71,9 @@
     .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
     .footer-links a:hover { color:var(--text); }
     .disclaimer { max-width:760px; margin-top:18px; color:#6f80a0; font-size:12px; line-height:1.7; }
+    .legal { max-width:760px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); color:#8fa2c4; font-size:12.5px; line-height:1.8; }
+    .legal p { margin:0 0 4px; color:inherit; }
+    .legal a { color:#8db9ff; text-decoration:underline; text-underline-offset:2px; }
     .consent { display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:14px 16px; border:1px solid var(--line-strong); border-radius:12px; background:rgba(255,255,255,.03); cursor:pointer; color:#c8d5ea; font-size:14.5px; }
     .consent input { margin-top:3px; width:18px; height:18px; accent-color:#3d7fff; flex:none; }
     .consent a { color:#8db9ff; text-decoration:underline; text-underline-offset:2px; }
@@ -186,7 +189,8 @@
         <div class="kicker">Вопросы</div>
         <h2>Перед покупкой</h2>
         <p><strong style="color:var(--text)">Нужна ли подписка?</strong><br>Нет. PRO оплачивается один раз — 2 500 ₽.</p>
-        <p><strong style="color:var(--text)">Что будет после оплаты?</strong><br>После оплаты вы отправляете отпечаток компьютера и email. Мы выдаём ключ активации по email или в мессенджере. Ключ вставляется в программе в разделе «Настройки → Лицензия».</p>
+        <p><strong style="color:var(--text)">Что будет после оплаты?</strong><br>После оплаты вы отправляете отпечаток компьютера и email. Мы выдаём ключ активации по email или в мессенджере в течение 1 рабочего дня (обычно быстрее). Ключ вставляется в программе в разделе «Настройки → Лицензия». Доставка электронная, 0 ₽.</p>
+        <p><strong style="color:var(--text)">Можно ли вернуть деньги?</strong><br>Да. До получения ключа — полный возврат по заявлению. После получения ключа — если ключ не работает или не соответствует описанию, заменим ключ или вернём деньги. Порядок и сроки — на странице <a href="delivery.html" style="color:#8db9ff">«Оплата, получение и возврат»</a>.</p>
         <p><strong style="color:var(--text)">Можно ли перенести лицензию на другой компьютер?</strong><br>Ключ привязан к отпечатку компьютера. Для другого ПК нужен отдельный ключ. Если компьютер заменили — напишите в поддержку.</p>
         <p><strong style="color:var(--text)">Программа перестанет работать без обновления?</strong><br>Нет. Уже активированная версия продолжает работать. Платные обновления нужны только если вы хотите установить более новую версию после окончания периода обновлений.</p>
         <p><strong style="color:var(--text)">Есть вопросы до покупки?</strong><br>Напишите в <a href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer" style="color:#8db9ff">канал MAX</a>, в <a href="https://t.me/mdmdev" target="_blank" rel="noreferrer" style="color:#8db9ff">Telegram</a> или на <a href="mailto:mdmdev@yandex.ru" style="color:#8db9ff">mdmdev@yandex.ru</a>.</p>
@@ -209,7 +213,13 @@
           <a href="./">На главную</a>
           <a href="https://github.com/mdmicro/seller-upgrade/blob/master/LICENSE.md">Лицензия</a>
           <a href="oferta.html">Оферта</a>
+          <a href="delivery.html">Оплата и возврат</a>
+          <a href="privacy.html">Конфиденциальность</a>
         </div>
+      </div>
+      <div class="legal">
+        <p><b>Реквизиты продавца:</b> Самозанятый, ИНН 744909625354.</p>
+        <p><b>Контакты:</b> <a href="mailto:mdmdev@yandex.ru">mdmdev@yandex.ru</a> · <a href="tel:+79000939290">+7 900 093-92-90</a> · <a href="https://max.ru/channel_seller_upgrade" target="_blank" rel="noreferrer">MAX</a> · <a href="https://t.me/mdmdev" target="_blank" rel="noreferrer">Telegram</a></p>
       </div>
       <p class="disclaimer">Seller upgrade — независимый проект. Не является официальным продуктом Ozon. Ozon — товарный знак Ozon Group. Программа использует официальный Ozon Seller API и ваши собственные ключи доступа.</p>
     </div>
