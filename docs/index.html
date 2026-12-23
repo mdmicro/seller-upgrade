@@ -205,6 +205,35 @@
     .feature-list li { display: flex; gap: 9px; color: #c8d5ea; font-size: 14.5px; }
     .feature-list li::before { content: "✓"; color: var(--accent-2); font-weight: 800; flex: none; }
 
+    /* Product tour */
+    .tour { display: grid; gap: 26px; }
+    .tour-row {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px; align-items: center;
+      padding: 24px; border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
+    }
+    .tour-row:nth-child(even) .tour-shot { order: 2; }
+    .tour-row:nth-child(even) .tour-copy { order: 1; }
+    .tour-shot, .tour-copy { min-width: 0; }
+    .tour-shot .window { border-radius: 14px; }
+    .tour-shot .window-bar { height: 34px; }
+    .tour-shot .caption { margin-top: 10px; }
+    .tour-copy .kicker { margin-bottom: 8px; }
+    .tour-copy h3 { margin: 0 0 10px; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.18; letter-spacing: -.02em; }
+    .tour-copy p { margin: 0; color: var(--muted); font-size: 15px; }
+    .tour-copy .feature-list { margin-top: 16px; }
+    .tour-copy .feature-list li { color: #d5e0f1; }
+    .tour-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .03em;
+      border: 1px solid var(--line-strong); color: #c8d5ea; background: rgba(255, 255, 255, .035);
+    }
+    .tag.pro { border-color: rgba(61, 220, 151, .32); background: rgba(61, 220, 151, .10); color: #7af0bc; }
+    .tag.free { border-color: rgba(91, 157, 255, .32); background: rgba(91, 157, 255, .10); color: #a9c8ff; }
+
     /* Stats strip */
     .stats {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -285,6 +314,9 @@
     @media (max-width: 900px) {
       .nav-links { display: none; }
       .grid-3, .grid-2, .pricing, .security, .stats { grid-template-columns: 1fr; }
+      .tour-row { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+      .tour-row:nth-child(even) .tour-shot,
+      .tour-row:nth-child(even) .tour-copy { order: initial; }
       .hero { padding-top: 52px; }
       section { padding: 54px 0; }
       .stats { gap: 0; }
@@ -310,6 +342,7 @@
       </a>
       <nav class="nav-links" aria-label="Разделы страницы">
         <a href="#features">Возможности</a>
+        <a href="#tour">Разделы</a>
         <a href="#pricing">FREE и PRO</a>
         <a href="buy.html">Купить PRO</a>
         <a href="#security">Безопасность</a>
@@ -354,8 +387,124 @@
           <img src="assets/demo-orders.png" width="1440" height="900" alt="Интерфейс Seller upgrade: заказы FBS и FBO, текущий баланс Ozon, сумма заказов и чистый доход">
         </div>
         <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+        <p style="margin-top:12px; text-align:center; font-size:14px;"><a href="#tour" style="color:#8db9ff">Посмотреть все четыре раздела на скриншотах →</a></p>
       </div>
     </div>
+
+    <section id="tour">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="kicker">Экраны программы</div>
+          <h2>Товары, этикетки, аналитика и себестоимость — в одном окне</h2>
+          <p>Покажем четыре рабочих раздела. Печать и автопечать этикеток заказов и товаров, несколько видов этикеток на товар и два принтера — всё уже внутри.</p>
+        </div>
+        <div class="tour">
+          <article class="tour-row">
+            <div class="tour-shot">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="name">Seller upgrade — Товары</span>
+                </div>
+                <img src="assets/screen-products.png" width="1440" height="900" loading="lazy" alt="Раздел «Товары»: список товаров, артикулы, цены, остатки FBO и FBS, размер комплекта">
+              </div>
+              <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+            </div>
+            <div class="tour-copy">
+              <div class="kicker">Раздел «Товары»</div>
+              <h3>Весь каталог с ценами и остатками — перед глазами</h3>
+              <p>Список товаров из Ozon Seller API: наименование, артикул, цена, остатки на FBO и FBS, размер комплекта и признак архива. Каталог обновляется по кнопке, а переход к карточке товара и этикеткам — в один клик.</p>
+              <ul class="feature-list">
+                <li>Наименование, артикул, цена и остатки FBO/FBS</li>
+                <li>Размер комплекта и отметка архивного товара</li>
+                <li>Переход к карточке товара и привязке этикеток</li>
+              </ul>
+              <div class="tour-tags"><span class="tag free">FREE и PRO</span></div>
+            </div>
+          </article>
+
+          <article class="tour-row">
+            <div class="tour-shot">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="name">Seller upgrade — Этикетки</span>
+                </div>
+                <img src="assets/screen-labels.png" width="1440" height="900" loading="lazy" alt="Раздел «Этикетки»: привязка PDF к товарам, несколько этикеток на товар, выбор активной этикетки, принтера и автопечати">
+              </div>
+              <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+            </div>
+            <div class="tour-copy">
+              <div class="kicker">Раздел «Этикетки»</div>
+              <h3>Печать и автопечать этикеток — заказов и товаров</h3>
+              <p>Печатайте этикетки отправлений пачкой или по одной, а этикетки товаров — из списка привязок. Включите автопечать: после сборки заказа программа сама отправит PDF на принтер.</p>
+              <ul class="feature-list">
+                <li>Печать и автопечать этикеток заказов и товаров после сборки</li>
+                <li>Несколько видов этикеток на один товар — до 5 PDF, активный выбирается прямо в таблице</li>
+                <li>Два принтера: отдельный для заказов и отдельный для товаров</li>
+                <li>Автопривязка PDF из папки <span style="white-space:nowrap">labels/product</span> и печать от 1 до 100 копий</li>
+              </ul>
+              <div class="tour-tags">
+                <span class="tag free">Печать — в FREE</span>
+                <span class="tag pro">Автопечать, мультиэтикетки и 2 принтера — в PRO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-row">
+            <div class="tour-shot">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="name">Seller upgrade — Аналитика</span>
+                </div>
+                <img src="assets/screen-analytics.png" width="1440" height="900" loading="lazy" alt="Раздел «Аналитика»: финансовый отчёт за 30 дней, выручка, чистая прибыль, маржа, таблица FBO и FBS и топ товаров">
+              </div>
+              <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+            </div>
+            <div class="tour-copy">
+              <div class="kicker">Раздел «Аналитика»</div>
+              <h3>Финансовый отчёт: выручка, комиссии и чистая прибыль</h3>
+              <p>Выберите 7, 14, 30 дней, текущий месяц или свой период — отчёт соберётся автоматически. Программа разделит FBO и FBS, посчитает комиссию с логистикой, себестоимость, маржу и покажет топ товаров по чистой прибыли.</p>
+              <ul class="feature-list">
+                <li>Два способа расчёта: по дате заказа и по фактическим выплатам</li>
+                <li>Сводка FBO и FBS: отправления, продажи, на руки и чистая прибыль</li>
+                <li>Топ товаров по чистой прибыли</li>
+                <li>Экспорт отчёта в Markdown</li>
+              </ul>
+              <div class="tour-tags">
+                <span class="tag free">Отчёт — в FREE</span>
+                <span class="tag pro">Экспорт в Markdown — в PRO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-row">
+            <div class="tour-shot">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="name">Seller upgrade — Себестоимость</span>
+                </div>
+                <img src="assets/screen-costs.png" width="1440" height="900" loading="lazy" alt="Раздел «Себестоимость»: таблица артикулов, размер комплекта, материалы, упаковка, работа и себестоимость комплекта">
+              </div>
+              <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+            </div>
+            <div class="tour-copy">
+              <div class="kicker">Раздел «Себестоимость»</div>
+              <h3>Себестоимость и комплекты — считайте прибыль на единицу</h3>
+              <p>Заполните материалы, упаковку и работу для каждого артикула — программа посчитает себестоимость комплекта и учтёт её в чистой прибыли заказов, продаж и аналитики.</p>
+              <ul class="feature-list">
+                <li>Материалы, упаковка и работа — редактируются прямо в таблице</li>
+                <li>Комплект из нескольких штук и себестоимость одной единицы</li>
+                <li>Данные сразу используются в заказах, продажах и финансовом отчёте</li>
+              </ul>
+              <div class="tour-tags"><span class="tag free">FREE и PRO</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section>
       <div class="wrap">
