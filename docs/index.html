@@ -259,37 +259,44 @@
     body.lightbox-open { overflow: hidden; }
     .lightbox {
       position: fixed; inset: 0; z-index: 200;
-      display: grid; place-items: center;
-      padding: 22px;
-      background: rgba(4, 8, 16, .93);
+      display: flex; flex-direction: column;
+      background: rgba(4, 8, 16, .97);
       backdrop-filter: blur(10px);
     }
     .lightbox[hidden] { display: none; }
-    .lightbox-inner {
-      margin: 0; max-width: 100%; max-height: 100%;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      min-width: 0;
-    }
-    .lightbox-img {
-      max-width: 96vw; max-height: calc(100vh - 92px);
-      width: auto; height: auto; object-fit: contain;
-      border-radius: 12px; border: 1px solid var(--line-strong);
-      background: #0b1424; box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    .lightbox-bar {
+      flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 10px 18px; border-bottom: 1px solid var(--line);
+      background: rgba(8, 14, 25, .94);
     }
     .lightbox-caption {
-      margin: 0; max-width: 860px; color: var(--muted);
-      font-size: 13px; text-align: center;
+      min-width: 0; margin: 0; color: var(--muted); font-size: 13px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .lightbox-close {
-      position: absolute; top: 16px; right: 20px;
-      width: 44px; height: 44px; border-radius: 50%;
+    .lightbox-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lightbox-btn {
+      width: 40px; height: 40px; border-radius: 12px;
       display: grid; place-items: center;
       border: 1px solid var(--line-strong);
-      background: rgba(17, 29, 49, .92); color: var(--text);
-      font-size: 26px; line-height: 1; cursor: pointer;
+      background: rgba(17, 29, 49, .94); color: var(--text);
+      font-size: 22px; line-height: 1; cursor: pointer;
     }
-    .lightbox-close:hover { background: rgba(255, 255, 255, .12); }
-    .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lightbox-btn:hover { background: rgba(255, 255, 255, .12); }
+    .lightbox-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lightbox-zoom {
+      min-width: 52px; text-align: center;
+      color: #dbe8ff; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums;
+    }
+    .lightbox-stage {
+      flex: 1; min-height: 0; overflow: auto; padding: 18px;
+      overscroll-behavior: contain;
+    }
+    .lightbox-img {
+      display: block; margin: 0 auto;
+      width: auto; height: auto; max-width: none; max-height: none;
+      border-radius: 10px; border: 1px solid var(--line-strong);
+      background: #0b1424; box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    }
 
     /* Stats strip */
     .stats {
@@ -388,9 +395,12 @@
       .hero-meta .sep { display: none; }
       .window-bar .name { display: none; }
       .shot-btn::after { opacity: .88; transform: none; right: 8px; bottom: 8px; padding: 4px 9px; font-size: 11px; }
-      .lightbox { padding: 12px; }
-      .lightbox-close { top: 8px; right: 10px; }
-      .lightbox-img { max-width: 100%; max-height: calc(100vh - 86px); }
+      .lightbox-bar { padding: 8px 10px; gap: 8px; }
+      .lightbox-caption { font-size: 12px; }
+      .lightbox-btn { width: 36px; height: 36px; border-radius: 10px; font-size: 20px; }
+      .lightbox-zoom { min-width: 44px; font-size: 12px; }
+      .lightbox-stage { padding: 10px; }
+      .lightbox-img { border-radius: 8px; }
     }
   </style>
 </head>
@@ -869,11 +879,18 @@
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
-    <figure class="lightbox-inner">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-tools">
+        <button class="lightbox-btn" id="lightbox-zoom-out" type="button" aria-label="Уменьшить масштаб">−</button>
+        <span class="lightbox-zoom" id="lightbox-zoom" aria-live="polite">125%</span>
+        <button class="lightbox-btn" id="lightbox-zoom-in" type="button" aria-label="Увеличить масштаб">+</button>
+        <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
       <img class="lightbox-img" id="lightbox-img" src="" alt="">
-      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
-    </figure>
+    </div>
   </div>
 
   <script>
@@ -917,19 +934,42 @@
       });
     });
 
-    // Увеличение скриншотов по клику.
+    // Увеличение скриншотов по клику: масштаб, прокрутка, закрытие.
     (() => {
       const lightbox = document.getElementById("lightbox");
+      const stage = document.getElementById("lightbox-stage");
       const lightboxImg = document.getElementById("lightbox-img");
       const lightboxCaption = document.getElementById("lightbox-caption");
+      const zoomLabel = document.getElementById("lightbox-zoom");
+      const zoomInBtn = document.getElementById("lightbox-zoom-in");
+      const zoomOutBtn = document.getElementById("lightbox-zoom-out");
       const closeBtn = document.getElementById("lightbox-close");
-      if (!lightbox || !lightboxImg || !lightboxCaption || !closeBtn) return;
+      if (!lightbox || !stage || !lightboxImg || !lightboxCaption || !zoomLabel || !zoomInBtn || !zoomOutBtn || !closeBtn) return;
       let lastTrigger = null;
+      let naturalWidth = 1440;
+      let currentZoom = 125;
+
+      const setZoom = (zoom, keepCenter) => {
+        const next = Math.max(50, Math.min(300, Math.round(zoom / 25) * 25));
+        const prevW = lightboxImg.offsetWidth;
+        const prevH = lightboxImg.offsetHeight;
+        const cx = prevW ? (stage.scrollLeft + stage.clientWidth / 2) / prevW : 0.5;
+        const cy = prevH ? (stage.scrollTop + stage.clientHeight / 2) / prevH : 0.5;
+        currentZoom = next;
+        lightboxImg.style.width = Math.round(naturalWidth * next / 100) + "px";
+        lightboxImg.style.height = "auto";
+        zoomLabel.textContent = next + "%";
+        if (keepCenter && prevW && prevH) {
+          stage.scrollLeft = Math.max(0, cx * lightboxImg.offsetWidth - stage.clientWidth / 2);
+          stage.scrollTop = Math.max(0, cy * lightboxImg.offsetHeight - stage.clientHeight / 2);
+        }
+      };
 
       const closeLightbox = () => {
         if (lightbox.hidden) return;
         lightbox.hidden = true;
         lightboxImg.removeAttribute("src");
+        lightboxImg.style.width = "";
         document.body.classList.remove("lightbox-open");
         if (lastTrigger) lastTrigger.focus();
         lastTrigger = null;
@@ -939,24 +979,41 @@
         const img = trigger.querySelector("img");
         if (!img) return;
         lastTrigger = trigger;
+        naturalWidth = img.naturalWidth || Number(img.getAttribute("width")) || 1440;
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt || "";
         const title = trigger.closest(".window")?.querySelector(".window-bar .name")?.textContent?.trim() || "";
-        lightboxCaption.textContent = [title, "Нажмите вне изображения или Esc, чтобы закрыть"].filter(Boolean).join(" · ");
+        lightboxCaption.textContent = [title, "+ / − — масштаб, Esc — закрыть"].filter(Boolean).join(" · ");
         lightbox.hidden = false;
         document.body.classList.add("lightbox-open");
+        const fitWidth = Math.round((stage.clientWidth - 36) / naturalWidth * 100);
+        const initialZoom = window.innerWidth < 900
+          ? Math.max(50, Math.min(100, fitWidth))
+          : Math.max(125, Math.min(200, fitWidth));
+        stage.scrollTop = 0;
+        stage.scrollLeft = 0;
+        setZoom(initialZoom, false);
         closeBtn.focus();
       };
 
       document.querySelectorAll("[data-zoom]").forEach((trigger) => {
         trigger.addEventListener("click", () => openLightbox(trigger));
       });
+      zoomInBtn.addEventListener("click", () => setZoom(currentZoom + 25, true));
+      zoomOutBtn.addEventListener("click", () => setZoom(currentZoom - 25, true));
       closeBtn.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) closeLightbox();
+      stage.addEventListener("click", (event) => {
+        if (event.target === stage) closeLightbox();
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+        if (lightbox.hidden) return;
+        if (event.key === "Escape") {
+          closeLightbox();
+        } else if (event.key === "+" || event.key === "=") {
+          setZoom(currentZoom + 25, true);
+        } else if (event.key === "-" || event.key === "_") {
+          setZoom(currentZoom - 25, true);
+        }
       });
     })();
   </script>
