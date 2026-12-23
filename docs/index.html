@@ -234,6 +234,63 @@
     .tag.pro { border-color: rgba(61, 220, 151, .32); background: rgba(61, 220, 151, .10); color: #7af0bc; }
     .tag.free { border-color: rgba(91, 157, 255, .32); background: rgba(91, 157, 255, .10); color: #a9c8ff; }
 
+    /* Zoomable screenshots */
+    .shot-btn {
+      position: relative; display: block; width: 100%;
+      padding: 0; border: 0; background: none; color: inherit;
+      cursor: zoom-in; font: inherit;
+    }
+    .shot-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .shot-btn img { width: 100%; height: auto; display: block; transition: filter .15s ease; }
+    .shot-btn:hover img { filter: brightness(1.06); }
+    .shot-btn::after {
+      content: "Увеличить";
+      position: absolute; right: 12px; bottom: 12px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(8, 14, 25, .86); border: 1px solid var(--line-strong);
+      color: #dbe8ff; font-size: 11.5px; font-weight: 650; letter-spacing: .02em;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity .15s ease, transform .15s ease;
+      pointer-events: none;
+    }
+    .shot-btn:hover::after, .shot-btn:focus-visible::after { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox */
+    body.lightbox-open { overflow: hidden; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      display: grid; place-items: center;
+      padding: 22px;
+      background: rgba(4, 8, 16, .93);
+      backdrop-filter: blur(10px);
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox-inner {
+      margin: 0; max-width: 100%; max-height: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      min-width: 0;
+    }
+    .lightbox-img {
+      max-width: 96vw; max-height: calc(100vh - 92px);
+      width: auto; height: auto; object-fit: contain;
+      border-radius: 12px; border: 1px solid var(--line-strong);
+      background: #0b1424; box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    }
+    .lightbox-caption {
+      margin: 0; max-width: 860px; color: var(--muted);
+      font-size: 13px; text-align: center;
+    }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 20px;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid var(--line-strong);
+      background: rgba(17, 29, 49, .92); color: var(--text);
+      font-size: 26px; line-height: 1; cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, .12); }
+    .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     /* Stats strip */
     .stats {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -330,6 +387,10 @@
       .hero-meta { gap: 8px 14px; }
       .hero-meta .sep { display: none; }
       .window-bar .name { display: none; }
+      .shot-btn::after { opacity: .88; transform: none; right: 8px; bottom: 8px; padding: 4px 9px; font-size: 11px; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { top: 8px; right: 10px; }
+      .lightbox-img { max-width: 100%; max-height: calc(100vh - 86px); }
     }
   </style>
 </head>
@@ -384,10 +445,12 @@
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="name">Seller upgrade — Заказы</span>
           </div>
-          <img src="assets/demo-orders.png" width="1440" height="900" alt="Интерфейс Seller upgrade: заказы FBS и FBO, текущий баланс Ozon, сумма заказов и чистый доход">
+          <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот экрана заказов в полном размере">
+            <img src="assets/demo-orders.png" width="1440" height="900" alt="Интерфейс Seller upgrade: заказы FBS и FBO, текущий баланс Ozon, сумма заказов и чистый доход">
+          </button>
         </div>
-        <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
-        <p style="margin-top:12px; text-align:center; font-size:14px;"><a href="#tour" style="color:#8db9ff">Посмотреть все четыре раздела на скриншотах →</a></p>
+        <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные. Нажмите на скриншот, чтобы увеличить.</p>
+        <p style="margin-top:12px; text-align:center; font-size:14px;"><a href="#tour" style="color:#8db9ff">Посмотреть разделы программы на скриншотах →</a></p>
       </div>
     </div>
 
@@ -395,8 +458,8 @@
       <div class="wrap">
         <div class="section-head center">
           <div class="kicker">Экраны программы</div>
-          <h2>Товары, этикетки, аналитика и себестоимость — в одном окне</h2>
-          <p>Покажем четыре рабочих раздела. Печать и автопечать этикеток заказов и товаров, несколько видов этикеток на товар и два принтера — всё уже внутри.</p>
+          <h2>Все ключевые экраны — от каталога до комиссий Ozon</h2>
+          <p>Покажем пять рабочих экранов: товары, карточку товара с деталями и комиссиями Ozon, этикетки, аналитику и себестоимость. Печать и автопечать этикеток заказов и товаров, несколько видов этикеток на товар и два принтера — всё уже внутри.</p>
         </div>
         <div class="tour">
           <article class="tour-row">
@@ -406,7 +469,9 @@
                   <span class="dots"><i></i><i></i><i></i></span>
                   <span class="name">Seller upgrade — Товары</span>
                 </div>
-                <img src="assets/screen-products.png" width="1440" height="900" loading="lazy" alt="Раздел «Товары»: список товаров, артикулы, цены, остатки FBO и FBS, размер комплекта">
+                <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот раздела «Товары» в полном размере">
+                  <img src="assets/screen-products.png" width="1440" height="900" loading="lazy" alt="Раздел «Товары»: список товаров, артикулы, цены, остатки FBO и FBS, размер комплекта">
+                </button>
               </div>
               <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
             </div>
@@ -428,9 +493,38 @@
               <div class="window">
                 <div class="window-bar">
                   <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="name">Seller upgrade — Карточка товара</span>
+                </div>
+                <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот карточки товара с комиссиями Ozon в полном размере">
+                  <img src="assets/screen-product-detail.png" width="1440" height="1180" loading="lazy" alt="Карточка товара: основная информация, цены и себестоимость, комиссии Ozon FBO и FBS, транспортировка, возврат, эквайринг и индексы цен">
+                </button>
+              </div>
+              <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
+            </div>
+            <div class="tour-copy">
+              <div class="kicker">Карточка товара</div>
+              <h3>Детальная информация о товаре и комиссии Ozon по нему</h3>
+              <p>Клик по строке в каталоге открывает полную карточку товара. В одном месте — артикул, штрихкоды, категория и флаги, цены и себестоимость, а также комиссии Ozon: FBO и FBS, транспортировка, последняя миля, возврат, эквайринг и объёмный вес.</p>
+              <ul class="feature-list">
+                <li>Основное: артикул, штрихкоды, ID товара, тип, категория, даты и флаги</li>
+                <li>Цены, скидки, себестоимость и чистая цена</li>
+                <li>Комиссии Ozon: FBO и FBS, транспортировка, последняя миля, возврат, эквайринг и объёмный вес</li>
+                <li>Индексы цен: цветовой, индекс Ozon и внешний</li>
+              </ul>
+              <div class="tour-tags"><span class="tag free">FREE и PRO</span></div>
+            </div>
+          </article>
+
+          <article class="tour-row">
+            <div class="tour-shot">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
                   <span class="name">Seller upgrade — Этикетки</span>
                 </div>
-                <img src="assets/screen-labels.png" width="1440" height="900" loading="lazy" alt="Раздел «Этикетки»: привязка PDF к товарам, несколько этикеток на товар, выбор активной этикетки, принтера и автопечати">
+                <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот раздела «Этикетки» в полном размере">
+                  <img src="assets/screen-labels.png" width="1440" height="900" loading="lazy" alt="Раздел «Этикетки»: привязка PDF к товарам, несколько этикеток на товар, выбор активной этикетки, принтера и автопечати">
+                </button>
               </div>
               <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
             </div>
@@ -458,7 +552,9 @@
                   <span class="dots"><i></i><i></i><i></i></span>
                   <span class="name">Seller upgrade — Аналитика</span>
                 </div>
-                <img src="assets/screen-analytics.png" width="1440" height="900" loading="lazy" alt="Раздел «Аналитика»: финансовый отчёт за 30 дней, выручка, чистая прибыль, маржа, таблица FBO и FBS и топ товаров">
+                <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот раздела «Аналитика» в полном размере">
+                  <img src="assets/screen-analytics.png" width="1440" height="900" loading="lazy" alt="Раздел «Аналитика»: финансовый отчёт за 30 дней, выручка, чистая прибыль, маржа, таблица FBO и FBS и топ товаров">
+                </button>
               </div>
               <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
             </div>
@@ -486,7 +582,9 @@
                   <span class="dots"><i></i><i></i><i></i></span>
                   <span class="name">Seller upgrade — Себестоимость</span>
                 </div>
-                <img src="assets/screen-costs.png" width="1440" height="900" loading="lazy" alt="Раздел «Себестоимость»: таблица артикулов, размер комплекта, материалы, упаковка, работа и себестоимость комплекта">
+                <button class="shot-btn" type="button" data-zoom aria-label="Открыть скриншот раздела «Себестоимость» в полном размере">
+                  <img src="assets/screen-costs.png" width="1440" height="900" loading="lazy" alt="Раздел «Себестоимость»: таблица артикулов, размер комплекта, материалы, упаковка, работа и себестоимость комплекта">
+                </button>
               </div>
               <p class="caption">Интерфейс программы. Данные на скриншоте — демонстрационные.</p>
             </div>
@@ -770,6 +868,14 @@
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+    <figure class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
   <script>
     // Подтягиваем актуальную версию и размер файла из GitHub Releases.
     // Если GitHub недоступен, остаются значения из разметки и ссылка на /releases/latest.
@@ -810,6 +916,49 @@
         }
       });
     });
+
+    // Увеличение скриншотов по клику.
+    (() => {
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const closeBtn = document.getElementById("lightbox-close");
+      if (!lightbox || !lightboxImg || !lightboxCaption || !closeBtn) return;
+      let lastTrigger = null;
+
+      const closeLightbox = () => {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute("src");
+        document.body.classList.remove("lightbox-open");
+        if (lastTrigger) lastTrigger.focus();
+        lastTrigger = null;
+      };
+
+      const openLightbox = (trigger) => {
+        const img = trigger.querySelector("img");
+        if (!img) return;
+        lastTrigger = trigger;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || "";
+        const title = trigger.closest(".window")?.querySelector(".window-bar .name")?.textContent?.trim() || "";
+        lightboxCaption.textContent = [title, "Нажмите вне изображения или Esc, чтобы закрыть"].filter(Boolean).join(" · ");
+        lightbox.hidden = false;
+        document.body.classList.add("lightbox-open");
+        closeBtn.focus();
+      };
+
+      document.querySelectorAll("[data-zoom]").forEach((trigger) => {
+        trigger.addEventListener("click", () => openLightbox(trigger));
+      });
+      closeBtn.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+      });
+    })();
   </script>
 </body>
 </html>
